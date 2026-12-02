@@ -4,10 +4,39 @@ export type SkillGroup = {
 }
 
 export const skills: SkillGroup[] = [
-  { category: 'Frontend', items: ['React', 'TypeScript', 'Tailwind CSS'] },
-  { category: 'Backend', items: ['Node.js', 'Express', 'REST API'] },
-  { category: 'Database', items: ['PostgreSQL', 'MongoDB'] },
-  { category: 'Tools', items: ['Git', 'Docker', 'Vite'] },
-  { category: 'Grafica', items: ['Da aggiungere'] },
-  { category: 'Altro', items: ['Da aggiungere'] },
+  {
+    category: 'Frontend',
+    items: [
+      'HTML',
+      'DOM',
+      'JavaScript',
+      'TypeScript',
+      'Redux',
+      'React',
+      'React Native',
+      'CSS',
+      'Bootstrap',
+      'Tailwind CSS',
+    ],
+  },
+  {
+    category: 'Backend',
+    items: ['Java', 'Maven', 'Spring', 'Spring Boot'],
+  },
+  {
+    category: 'Database',
+    items: ['SQL', 'PostgreSQL'],
+  },
+  {
+    category: 'Linguaggi',
+    items: ['Python', 'Ren’Py'],
+  },
+  {
+    category: 'Tools',
+    items: ['Git', 'GitHub', 'VSC', 'Android Studio'],
+  },
+  {
+    category: 'Grafica',
+    items: ['Procreate', 'Adobe Illustrator', 'Canva'],
+  },
 ]

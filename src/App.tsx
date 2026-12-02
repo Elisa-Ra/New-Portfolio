@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import Background from './components/effects/Background'
-import CursorGlow from './components/effects/CursorGlow'
 import ScrollProgress from './components/effects/ScrollProgress'
 import Footer from './components/layout/Footer'
 import Navbar from './components/layout/Navbar'
@@ -38,7 +37,6 @@ export default function App() {
     <BrowserRouter>
       <div className="relative isolate min-h-screen bg-ink text-slate-900">
         <Background />
-        <CursorGlow />
         <ScrollProgress />
         <ScrollToTop />
         <Navbar />

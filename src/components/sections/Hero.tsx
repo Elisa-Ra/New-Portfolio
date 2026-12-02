@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, type Variants, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import heroBackground from '../../assets/bg.svg'
+import heroBackground from '../../assets/bg.webp'
+import contactBackground from '../../assets/contatti.webp'
 import { projects } from '../../data/projects'
+
+const projectsWithImages = projects.filter((project) => project.imageSrc)
 
 const container: Variants = {
   hidden: {},
@@ -19,23 +22,23 @@ function ProjectImageCarousel() {
   const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
-    if (prefersReducedMotion || projects.length < 2) return
+    if (prefersReducedMotion || projectsWithImages.length < 2) return
 
     const intervalId = window.setInterval(() => {
-      setActiveIndex((index) => (index + 1) % projects.length)
+      setActiveIndex((index) => (index + 1) % projectsWithImages.length)
     }, 4000)
 
     return () => window.clearInterval(intervalId)
   }, [prefersReducedMotion])
 
-  const activeProject = projects[activeIndex]
-  if (!activeProject) return null
+  const activeProject = projectsWithImages[activeIndex]
+  if (!activeProject?.imageSrc) return null
 
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-3xl">
       <AnimatePresence initial={false}>
         <motion.img
-          key={activeProject.imageSrc}
+          key={activeProject.slug}
           src={activeProject.imageSrc}
           alt=""
           initial={{ opacity: 0, scale: 1.03 }}
@@ -54,7 +57,7 @@ function ContactImage() {
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-3xl">
       <img
-        src="https://placecats.com/800/600"
+        src={contactBackground}
         alt=""
         loading="lazy"
         decoding="async"
@@ -80,12 +83,6 @@ export default function Hero() {
         initial="hidden"
         animate="show"
       >
-        <motion.p
-          variants={item}
-          className="inline-block rounded-full border border-brand/25 bg-brand/5 px-4 py-1 text-sm text-brand"
-        >
-          ✦ Disponibile a nuove opportunità
-        </motion.p>
 
         <motion.h1
           variants={item}
@@ -95,7 +92,7 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p variants={item} className="mt-6 max-w-2xl text-xl text-slate-700">
-          Full-stack web developer. Costruisco applicazioni web veloci,
+          Full-stack developer con background in digital humanities. Costruisco applicazioni web veloci,
           accessibili e curate nei dettagli, dal database all'interfaccia.
         </motion.p>
 

@@ -30,9 +30,13 @@ export default function ImagePlaceholder({
         className="absolute inset-0 h-full w-full object-cover"
       />
       <span aria-hidden="true" className="absolute inset-0 bg-slate-950/20" />
-      <span className="relative rounded-full border border-white/60 bg-white/85 px-3 py-1 text-center text-xs font-medium tracking-wide text-slate-900 shadow-sm backdrop-blur">
-        {displayLabel}
-      </span>
+      {displayLabel && (
+        <>
+          <span className="relative rounded-full border border-white/60 bg-white/85 px-3 py-1 text-center text-xs font-medium tracking-wide text-slate-900 shadow-sm backdrop-blur">
+            {displayLabel}
+          </span>
+        </>
+      )}
     </div>
   )
 }

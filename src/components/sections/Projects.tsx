@@ -26,19 +26,21 @@ export default function Projects() {
                 className="relative block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               >
                 <div className={i === 0 ? 'grid gap-6 md:grid-cols-2 md:items-center' : ''}>
-                  <ImagePlaceholder
-                    label={`Immagine progetto: ${p.title}`}
-                    src={p.imageSrc}
-                    width={i === 0 ? 1000 : 640}
-                    height={i === 0 ? 750 : 360}
-                    className={i === 0 ? 'aspect-[4/3]' : 'mb-6 aspect-[16/9]'}
-                  />
+                  {p.imageSrc && (
+                    <ImagePlaceholder
+                      label={`Immagine progetto: ${p.title}`}
+                      displayLabel=""
+                      src={p.imageSrc}
+                      width={i === 0 ? 1000 : 640}
+                      height={i === 0 ? 750 : 360}
+                      className={i === 0 ? 'aspect-[4/3]' : 'mb-6 aspect-[16/9]'}
+                    />
+                  )}
                   <div>
                     <h3 className="font-display text-2xl font-semibold">{p.title}</h3>
-                    <p className="mt-3 text-slate-600">{p.description}</p>
                     {p.result && (
                       <p className="mt-3 text-sm text-brand">
-                        <span className="font-semibold">Risultato:</span> {p.result}
+                        <span className="font-semibold">Descrizione:</span> {p.result}
                       </p>
                     )}
                     <ul className="mt-5 flex flex-wrap gap-2">
