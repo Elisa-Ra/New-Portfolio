@@ -3,13 +3,6 @@ import ImagePlaceholder from '../ui/ImagePlaceholder'
 
 const milestones = [
   {
-    type: 'Formazione',
-    title: 'i-DEMO: Game-Based Tourism',
-    period: 'In corso',
-    details: ['Breda University'],
-    imageLabel: 'Logo Breda University',
-  },
-  {
     type: 'Esperienza',
     title: 'Front-end Developer da remoto',
     period: 'Lug 2026 - Ott 2026',
@@ -20,6 +13,7 @@ const milestones = [
       'Gestione dei task e versionamento del codice con GitHub',
     ],
     imageLabel: 'Logo Cosmo Agency',
+    imageSrc: '/images/loghi/cosmo.webp',
   },
   {
     type: 'Formazione',
@@ -31,6 +25,7 @@ const milestones = [
       'Progetto finale: Traveler\'s Notebook',
     ],
     imageLabel: 'Logo Epicode',
+    imageSrc: '/images/loghi/epicode.webp',
   },
   {
     type: 'Esperienza',
@@ -42,6 +37,7 @@ const milestones = [
       'Supporto ai sistemi di fruizione multimediale',
     ],
     imageLabel: 'Logo CoopCulture',
+    imageSrc: '/images/loghi/coopculture.webp',
   },
   {
     type: 'Formazione',
@@ -55,6 +51,7 @@ const milestones = [
       'Design con Procreate e Adobe Illustrator',
     ],
     imageLabel: 'Logo Università di Pisa',
+    imageSrc: '/images/loghi/Emblem_of_University_of_Pisa.webp',
   },
   {
     type: 'Esperienza',
@@ -66,6 +63,7 @@ const milestones = [
       'Sviluppo di due applicazioni Android di disegno per bambini con React Native e MIT App Inventor',
     ],
     imageLabel: 'Logo TedLab',
+    imageSrc: '/images/loghi/tedlab.webp',
   },
   {
     type: 'Esperienza',
@@ -76,6 +74,7 @@ const milestones = [
       'Sviluppo dell’applicazione Ristostore per Android e iOS in React Native',
     ],
     imageLabel: 'Logo Ristostore',
+    imageSrc: '/images/loghi/ristostore.webp',
   },
 ]
 
@@ -103,6 +102,7 @@ export default function About() {
           <div className="order-1 md:order-2 md:col-span-2">
             <ImagePlaceholder
               label="La mia foto"
+              displayLabel=""
               width={600}
               height={750}
               className="aspect-[4/5] rounded-3xl"
@@ -166,7 +166,8 @@ export default function About() {
                     >
                       <ImagePlaceholder
                         label={milestone.imageLabel}
-                        displayLabel="Logo"
+                        displayLabel=""
+                        src={milestone.imageSrc}
                         width={200}
                         height={200}
                         className="h-16 w-16 shrink-0 rounded-xl px-1 text-[10px] sm:h-20 sm:w-20"
