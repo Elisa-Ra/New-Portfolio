@@ -35,12 +35,12 @@ function NotFoundPage() {
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="relative isolate min-h-screen bg-ink text-slate-900">
+      <div className="relative isolate flex min-h-screen flex-col bg-ink text-slate-900">
         <Background />
         <ScrollProgress />
         <ScrollToTop />
         <Navbar />
-        <main>
+        <main className="flex flex-1 flex-col">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/chi-sono" element={<AboutPage />} />

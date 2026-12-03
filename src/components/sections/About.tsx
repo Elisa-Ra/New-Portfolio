@@ -1,5 +1,6 @@
 import Section from '../ui/Section'
 import ImagePlaceholder from '../ui/ImagePlaceholder'
+import { Flower, Leaf, Sprout } from 'lucide-react'
 
 const milestones = [
   {
@@ -82,24 +83,52 @@ export default function About() {
   return (
     <>
       <Section id="about" title="Chi sono">
-        <div className="grid items-center gap-10 md:grid-cols-5">
+        <div className="grid items-start gap-10 md:grid-cols-5">
           <div className="order-2 space-y-5 text-lg text-slate-700 md:order-1 md:col-span-3">
             <p>
-              Mi occupo di sviluppo web full-stack: dal database all'interfaccia.
-              Mi piace trasformare le idee in prodotti che funzionano bene e che
-              si usano con piacere.
+              Sono Elisa Raeli, sono di Agrigento e dopo il Liceo Classico mi sono iscritta ad Informatica Umanistica all'Università di Pisa. 
             </p>
             <p>
-              Fuori dal codice scrivo, leggo fantasy, tiro con l'arco e lavoro a
-              uncinetto. Passioni diverse, ma tutte mi allenano a ciò che porto
-              nei progetti: precisione, pazienza e la capacità di costruire mondi
-              coerenti.
+              Mi sono sempre piaciute le materie umanistiche ma sentivo il richiamo della tecnologia, grazie anche alla mia passione per i videogiochi.
             </p>
+            <p>  
+              Ora mi occupo di sviluppo di applicazioni web e mobile utilizzando Javascript, Java, Spring 
+              Boot, React e React Native, con particolare attenzione all'esperienza utente 
+              e alla qualità del prodotto finale.
+            </p>
+            <p>
+              La mia formazione interdisciplinare mi permette di coniugare sviluppo 
+              software, progettazione digitale e storytelling, trasformando esigenze 
+              tecniche e culturali in prodotti digitali accessibili e curati.
+            </p>
+            <p>
+              Oltre al codice ho diverse passioni: i videogiochi, i GDR, la lettura (soprattutto di fantasy), il tiro con l'arco e l'uncinetto!
+            </p>
+            <ul className="space-y-2">
+              {[
+                'Film preferito: Parasite (2019) di Bong Joon-ho',
+                'Libro preferito: (attualmente) Dracula di Bram Stoker',
+                'Gioco preferito: (ne ho tanti e di generi diversissimi ma se devo sceglierne solo uno...) Life is Strange (2015) di Dontnod Entertainment',
+                'GDR: Bardo in D&D, Netrunner in Cyberpunk, scoiattolo magus in Historia!!',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <Flower
+                    aria-hidden="true"
+                    strokeWidth={1.6}
+                    className="mt-0.5 h-5 w-5 shrink-0 text-rose-400"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
             <p className="text-base text-slate-600">
-              Cerco un team in cui crescere e dare un contributo concreto.
+              Cerco un team con cui crescere e dare il massimo, metto passione in ciò che faccio e voglio contribuire a qualcosa di bello.
             </p>
           </div>
           <div className="order-1 md:order-2 md:col-span-2">
+            <h2 className="mb-4 text-center font-display text-2xl font-bold tracking-[0.18em] text-rose-400 sm:text-3xl">
+              ELISA RAELI
+            </h2>
             <ImagePlaceholder
               label="La mia foto"
               displayLabel=""
@@ -137,18 +166,11 @@ export default function About() {
                     aria-hidden="true"
                     className="absolute left-4 top-3 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-emerald-800/30 bg-emerald-50 text-emerald-800 shadow-[0_2px_8px_rgb(39_91_62/0.18)] sm:left-1/2"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="1.6"
-                      className="h-5 w-5"
-                    >
-                      <path d="M19.5 4.5c-8.7 0-14 3.9-14 9.4a5.6 5.6 0 0 0 5.6 5.6c5.5 0 8.4-5.3 8.4-15Z" />
-                      <path d="M5.5 18.5c2.4-3.8 5.7-6.7 10-9" />
-                    </svg>
+                    {milestone.type === 'Formazione' ? (
+                      <Sprout strokeWidth={1.6} className="h-5 w-5" />
+                    ) : (
+                      <Leaf strokeWidth={1.6} className="h-5 w-5" />
+                    )}
                   </span>
                   <article
                     className={`col-start-2 min-w-0 rounded-3xl border border-slate-900/10 bg-white/70 p-5 shadow-sm shadow-slate-900/5 backdrop-blur sm:row-start-1 sm:p-6 ${onLeft ? 'sm:col-start-1 sm:mr-3' : 'sm:col-start-3 sm:ml-3'}`}
