@@ -25,6 +25,8 @@ export default function ImagePlaceholder({
         src={src ?? `https://placecats.com/${width}/${height}`}
         alt=""
         aria-hidden="true"
+        width={width}
+        height={height}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover"

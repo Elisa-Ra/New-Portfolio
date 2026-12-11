@@ -41,6 +41,8 @@ function ProjectImageCarousel() {
           key={activeProject.slug}
           src={activeProject.imageSrc}
           alt=""
+          width={800}
+          height={600}
           initial={{ opacity: 0, scale: 1.03 }}
           animate={{ opacity: 0.75, scale: 1 }}
           exit={{ opacity: 0 }}
@@ -59,6 +61,8 @@ function ContactImage() {
       <img
         src={contactBackground}
         alt=""
+        width={800}
+        height={600}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
@@ -75,6 +79,8 @@ export default function Hero() {
         src={heroBackground}
         alt=""
         aria-hidden="true"
+        width={1920}
+        height={1080}
         className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-[65%_center] opacity-25 md:object-center md:opacity-40"
       />
       <motion.div

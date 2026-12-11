@@ -3,7 +3,7 @@ import { socials } from '../../data/socials'
 
 export default function Contact() {
   return (
-    <Section id="contact" title="Contatti">
+    <Section id="contact" title="Contatti" level={1}>
       <p className="max-w-xl text-slate-700">
         Hai una posizione aperta o un progetto in mente? Scrivimi: rispondo
         volentieri.

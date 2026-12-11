@@ -10,6 +10,9 @@ import HomePage from './pages/HomePage'
 import ProjectDetailPage from './pages/ProjectDetailPage'
 import ProjectsPage from './pages/ProjectsPage'
 import { projects } from './data/projects'
+import { socials } from './data/socials'
+
+const SEO_BASE_URL = 'https://elisa-raeli-portfolio.vercel.app'
 
 function DocumentMeta() {
   const { pathname } = useLocation()
@@ -22,6 +25,8 @@ function DocumentMeta() {
       'Portfolio di Elisa Raeli, full-stack web developer specializzata in Java, React, React Native e progettazione digitale.'
     let socialImage = '/sito.webp'
     let socialType = 'website'
+    let isNotFound = false
+    let project = projects.find((item) => pathname === `/progetti/${item.slug}`)
 
     if (pathname === '/chi-sono') {
       title = 'Chi sono | Elisa Raeli'
@@ -37,7 +42,7 @@ function DocumentMeta() {
         'Contatta Elisa Raeli per collaborazioni, opportunità professionali e progetti di sviluppo web o mobile.'
     } else if (pathname.startsWith('/progetti/')) {
       const slug = pathname.split('/').filter(Boolean).at(-1)
-      const project = projects.find((item) => item.slug === slug)
+      project = projects.find((item) => item.slug === slug)
 
       if (project) {
         title = `${project.title} | Progetto di Elisa Raeli`
@@ -49,10 +54,12 @@ function DocumentMeta() {
       } else {
         title = 'Progetto non trovato | Elisa Raeli'
         description = 'La pagina del progetto richiesta non esiste nel portfolio di Elisa Raeli.'
+        isNotFound = true
       }
     } else if (pathname !== '/') {
       title = 'Pagina non trovata | Elisa Raeli'
       description = 'La pagina richiesta non esiste nel portfolio di Elisa Raeli.'
+      isNotFound = true
     }
 
     document.title = title
@@ -78,7 +85,7 @@ function DocumentMeta() {
 
     const normalizedPath =
       pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
-    const canonicalUrl = `${window.location.origin}${normalizedPath}`
+    const canonicalUrl = `${SEO_BASE_URL}${normalizedPath}`
     canonicalLink.href = canonicalUrl
 
     const setMeta = (
@@ -104,7 +111,7 @@ function DocumentMeta() {
     setMeta(
       'property',
       'og:image',
-      `${window.location.origin}${socialImage}`,
+      `${SEO_BASE_URL}${socialImage}`,
     )
     setMeta('property', 'og:locale', 'it_IT')
     setMeta('property', 'og:site_name', 'Elisa Raeli')
@@ -115,8 +122,70 @@ function DocumentMeta() {
     setMeta(
       'name',
       'twitter:image',
-      `${window.location.origin}${socialImage}`,
+      `${SEO_BASE_URL}${socialImage}`,
     )
+
+    if (isNotFound) {
+      setMeta('name', 'robots', 'noindex, follow')
+    } else {
+      const robotsMeta = document.head.querySelector<HTMLMetaElement>(
+        'meta[name="robots"]',
+      )
+      robotsMeta?.remove()
+    }
+
+    let structuredDataScript = document.querySelector<HTMLScriptElement>(
+      'script[data-seo-jsonld]',
+    )
+    if (!structuredDataScript) {
+      structuredDataScript = document.createElement('script')
+      structuredDataScript.type = 'application/ld+json'
+      structuredDataScript.dataset.seoJsonld = 'true'
+      document.head.appendChild(structuredDataScript)
+    }
+
+    const personData = {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Elisa Raeli',
+      url: `${SEO_BASE_URL}/chi-sono`,
+      image: `${SEO_BASE_URL}/sito.webp`,
+      jobTitle: 'Full-Stack Web Developer',
+      description,
+      email: `mailto:${socials.email}`,
+      sameAs: [socials.github, socials.linkedin],
+      knowsAbout: [
+        'Java',
+        'Spring Boot',
+        'React',
+        'React Native',
+        'PostgreSQL',
+        'Informatica umanistica',
+        'UX/UI',
+      ],
+    }
+
+    if (project) {
+      structuredDataScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: project.result,
+        url: canonicalUrl,
+        image: project.imageSrc
+          ? `${SEO_BASE_URL}${project.imageSrc}`
+          : `${SEO_BASE_URL}/sito.webp`,
+        keywords: project.tags.join(', '),
+        author: {
+          '@type': 'Person',
+          name: 'Elisa Raeli',
+          url: `${SEO_BASE_URL}/chi-sono`,
+        },
+        ...(project.demo ? { workExample: project.demo } : {}),
+      })
+    } else {
+      structuredDataScript.textContent = JSON.stringify(personData)
+    }
   }, [pathname])
 
   return null

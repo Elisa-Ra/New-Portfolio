@@ -22,6 +22,8 @@ function ProjectGallery({ title, images }: { title: string; images: string[] }) 
           key={activeImage}
           src={activeImage}
           alt={`${title} - immagine ${activeIndex + 1}`}
+          width={1600}
+          height={900}
           className="h-full w-full object-cover"
         />
       </div>

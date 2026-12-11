@@ -7,7 +7,7 @@ import { projects } from '../../data/projects'
 
 export default function Projects() {
   return (
-    <Section id="projects" title="Progetti">
+    <Section id="projects" title="Progetti" level={1}>
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((p, i) => (
           <Reveal
