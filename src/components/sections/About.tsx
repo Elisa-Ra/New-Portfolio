@@ -82,7 +82,7 @@ const milestones = [
 export default function About() {
   return (
     <>
-      <Section id="about" title="Chi sono">
+      <Section id="about" title="Chi sono" level={1}>
         <div className="grid items-start gap-10 md:grid-cols-5">
           <div className="order-2 space-y-5 text-lg text-slate-700 md:order-1 md:col-span-3">
             <p>
@@ -126,12 +126,13 @@ export default function About() {
             </p>
           </div>
           <div className="order-1 md:order-2 md:col-span-2">
-            <h2 className="mb-4 text-center font-display text-2xl font-bold tracking-[0.18em] text-rose-400 sm:text-3xl">
+            <h3 className="mb-4 text-center font-display text-2xl font-bold tracking-[0.18em] text-rose-400 sm:text-3xl">
               ELISA RAELI
-            </h2>
+            </h3>
             <ImagePlaceholder
               label="La mia foto"
               displayLabel=""
+              src="/propic.webp"
               width={600}
               height={750}
               className="aspect-[4/5] rounded-3xl"
