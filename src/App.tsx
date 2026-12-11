@@ -9,12 +9,114 @@ import ContactPage from './pages/ContactPage'
 import HomePage from './pages/HomePage'
 import ProjectDetailPage from './pages/ProjectDetailPage'
 import ProjectsPage from './pages/ProjectsPage'
+import { projects } from './data/projects'
 
-function ScrollToTop() {
+function DocumentMeta() {
   const { pathname } = useLocation()
 
   useEffect(() => {
     window.scrollTo(0, 0)
+
+    let title = 'Elisa Raeli | Full-Stack Web Developer'
+    let description =
+      'Portfolio di Elisa Raeli, full-stack web developer specializzata in Java, React, React Native e progettazione digitale.'
+    let socialImage = '/sito.webp'
+    let socialType = 'website'
+
+    if (pathname === '/chi-sono') {
+      title = 'Chi sono | Elisa Raeli'
+      description =
+        'Scopri il percorso, la formazione e le esperienze di Elisa Raeli, full-stack web developer con background in informatica umanistica.'
+    } else if (pathname === '/progetti') {
+      title = 'Progetti | Elisa Raeli'
+      description =
+        'Esplora i progetti web e mobile di Elisa Raeli, sviluppati con React, Java, Spring, React Native, Python e tecnologie moderne.'
+    } else if (pathname === '/contatti') {
+      title = 'Contatti | Elisa Raeli'
+      description =
+        'Contatta Elisa Raeli per collaborazioni, opportunità professionali e progetti di sviluppo web o mobile.'
+    } else if (pathname.startsWith('/progetti/')) {
+      const slug = pathname.split('/').filter(Boolean).at(-1)
+      const project = projects.find((item) => item.slug === slug)
+
+      if (project) {
+        title = `${project.title} | Progetto di Elisa Raeli`
+        description =
+          project.result?.slice(0, 155).replace(/\s+\S*$/, '…') ??
+          `Scopri ${project.title}, progetto nel portfolio di Elisa Raeli.`
+        socialImage = project.imageSrc ?? socialImage
+        socialType = 'article'
+      } else {
+        title = 'Progetto non trovato | Elisa Raeli'
+        description = 'La pagina del progetto richiesta non esiste nel portfolio di Elisa Raeli.'
+      }
+    } else if (pathname !== '/') {
+      title = 'Pagina non trovata | Elisa Raeli'
+      description = 'La pagina richiesta non esiste nel portfolio di Elisa Raeli.'
+    }
+
+    document.title = title
+
+    let descriptionMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    )
+    if (!descriptionMeta) {
+      descriptionMeta = document.createElement('meta')
+      descriptionMeta.name = 'description'
+      document.head.appendChild(descriptionMeta)
+    }
+    descriptionMeta.content = description
+
+    let canonicalLink = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    )
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link')
+      canonicalLink.rel = 'canonical'
+      document.head.appendChild(canonicalLink)
+    }
+
+    const normalizedPath =
+      pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
+    const canonicalUrl = `${window.location.origin}${normalizedPath}`
+    canonicalLink.href = canonicalUrl
+
+    const setMeta = (
+      attribute: 'name' | 'property',
+      key: string,
+      content: string,
+    ) => {
+      let meta = document.head.querySelector<HTMLMetaElement>(
+        `meta[${attribute}="${key}"]`,
+      )
+      if (!meta) {
+        meta = document.createElement('meta')
+        meta.setAttribute(attribute, key)
+        document.head.appendChild(meta)
+      }
+      meta.content = content
+    }
+
+    setMeta('property', 'og:title', title)
+    setMeta('property', 'og:description', description)
+    setMeta('property', 'og:type', socialType)
+    setMeta('property', 'og:url', canonicalUrl)
+    setMeta(
+      'property',
+      'og:image',
+      `${window.location.origin}${socialImage}`,
+    )
+    setMeta('property', 'og:locale', 'it_IT')
+    setMeta('property', 'og:site_name', 'Elisa Raeli')
+
+    setMeta('name', 'twitter:card', 'summary_large_image')
+    setMeta('name', 'twitter:title', title)
+    setMeta('name', 'twitter:description', description)
+    setMeta(
+      'name',
+      'twitter:image',
+      `${window.location.origin}${socialImage}`,
+    )
   }, [pathname])
 
   return null
@@ -38,7 +140,7 @@ export default function App() {
       <div className="relative isolate flex min-h-screen flex-col bg-ink text-slate-900">
         <Background />
         <ScrollProgress />
-        <ScrollToTop />
+        <DocumentMeta />
         <Navbar />
         <main className="flex flex-1 flex-col">
           <Routes>
